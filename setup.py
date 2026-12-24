@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
         'fake_sensor_node = fake_sensor_publisher.sensor_node:main',
+        'temperature_subscriber = fake_sensor_publisher.temperature_subscriber:main',
         ],
     },
 )
