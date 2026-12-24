@@ -1,17 +1,24 @@
 name: ROS 2 Jazzy Test
 
-on: push
+on:
+  push:
+  pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    container:
+      image: ubuntu:noble
+
+    env:
+      ROS_DISTRO: jazzy
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           path: ros2_ws/src/fake_sensor_publisher
-
 
       - name: Setup ROS 2 Jazzy
         uses: ros-tooling/setup-ros@v0.7
