@@ -1,8 +1,8 @@
 # fake_sensor_publisher
 
 ## 概要
-
-ROS2を使用した疑似温度センサのPublisherとSubscriberを実装したパッケージです。
+![test](https://github.com/chiro-55/fake_sensor_publisher/actions/workflows/test.yml/badge.svg)
+ROS２を使用した疑似温度センサのPublisherとSubscriberを実装したパッケージです。
 Publisherは設定された温度範囲内でランダムな温度データを生成し、`temperature` トピックに配信します。
 Subscriberは `temperature` トピックを購読し、受信した温度データを表示します。
 
@@ -34,29 +34,35 @@ Subscriberは `temperature` トピックを購読し、受信した温度デー�
 
 ## ビルド方法
 
-ROS 2ワークスペースのルートディレクトリで以下のコマンドを実行します。
+ROS２ワークスペースのルートディレクトリで以下のコマンドを実行します。
 
 ```
-$cd ~/ros2_ws
-$colcon build --packages-select fake_sensor_publisher
-$source install/setup.bash
+$ cd ~/ros2_ws
+$ colcon build --packages-select fake_sensor_publisher
+$ source install/setup.bash
 ```
 
 ## 起動方法
 
 ### Publisherの起動
 
-`$ros2 run fake_sensor_publisher fake_sensor_node`
+```
+$ ros2 run fake_sensor_publisher fake_sensor_node
+```
 
 ### Subscriberの起動
 
 別のターミナルで以下を実行します。
 
-`$ros2 run fake_sensor_publisher temperature_subscriber`
+```
+$ ros2 run fake_sensor_publisher temperature_subscriber
+```
 
 ### Launchファイルによる同時起動
 
-`$ros2 launch fake_sensor_publisher fake_sensor.launch.py`
+```
+$ ros2 launch fake_sensor_publisher fake_sensor.launch.py
+```
 
 ## パラメータ
 
@@ -73,9 +79,9 @@ Publisherでは、以下のパラメータを設定できます。
 実行中のPublisherに対して、以下のコマンドでパラメータを変更できます。
 
 ```
-$ros2 param set /fake_sensor_node min_temperature 15.0
-$ros2 param set /fake_sensor_node max_temperature 35.0
-$ros2 param set /fake_sensor_node publish_interval 2.0
+$ ros2 param set /fake_sensor_node min_temperature 15.0
+$ ros2 param set /fake_sensor_node max_temperature 35.0
+$ ros2 param set /fake_sensor_node publish_interval 2.0
 ```
 
 最低温度が最高温度以上の場合や、配信間隔が0以下の場合は、パラメータの変更を拒否します。
@@ -94,3 +100,4 @@ LaunchファイルからPublisherの初期パラメータを以下のように�
 
 このパッケージは BSD-3-Clause ライセンスのもとで公開されています。
 詳細は `LICENSE` ファイルを参照してください。
+© 2026 Chihiro Watanabe
