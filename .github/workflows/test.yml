@@ -26,8 +26,9 @@ jobs:
           required-ros-distributions: jazzy
 
       - name: Run test.bash
+        working-directory: ros2_ws/src/fake_sensor_publisher/test
         run: |
-          export HOME="$GITHUB_WORKSPACE"
-          cd "$HOME/ros2_ws/src/fake_sensor_publisher"
+          pwd
+          ls -la
           chmod +x test.bash
           ./test.bash
