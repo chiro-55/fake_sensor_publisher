@@ -1,8 +1,9 @@
-import rclpy
 import random
+
+from rcl_interfaces.msg import SetParametersResult
+import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32
-from rcl_interfaces.msg import SetParametersResult
 
 
 class FakeSensorNode(Node):
@@ -15,13 +16,19 @@ class FakeSensorNode(Node):
         self.declare_parameter('publish_interval', 1.0)  # 周期のパラメータ
 
         publish_interval = self.get_parameter('publish_interval').value
-        self.timer = self.create_timer(publish_interval, self.publish_temperature)
+        self.timer = self.create_timer(
+            publish_interval, self.publish_temperature
+        )
 
-        self.publisher = self.create_publisher(Float32, 'temperature', 10)
+        self.publisher = self.create_publisher(
+            Float32,
+            'temperature',
+            10
+        )
         self.add_on_set_parameters_callback(self.validate_parameters)
         self.add_post_set_parameters_callback(self.update_timer)
 
-    ### 不正なパラメータの変更を拒否 ###
+    # 不正なパラメータの変更を拒否
     def validate_parameters(self, parameters):
         min_temp = self.get_parameter('min_temperature').value
         max_temp = self.get_parameter('max_temperature').value
@@ -35,10 +42,16 @@ class FakeSensorNode(Node):
                 publish_interval = parameter.value
 
         if min_temp >= max_temp:
-            return SetParametersResult(successful=False, reason='min_temperature must be less than max_temperature')
+            return SetParametersResult(
+                successful=False,
+                reason='min_temperature must be less than max_temperature'
+            )
 
         if publish_interval <= 0.0:
-            return SetParametersResult(successful=False, reason='publish_interval must be greater than 0')
+            return SetParametersResult(
+                successful=False,
+                reason='publish_interval must be greater than 0'
+            )
 
         return SetParametersResult(successful=True)
 
@@ -46,7 +59,10 @@ class FakeSensorNode(Node):
         for parameter in parameters:
             if parameter.name == 'publish_interval':
                 self.timer.cancel()
-                self.timer = self.create_timer(parameter.value, self.publish_temperature)
+                self.timer = self.create_timer(
+                    parameter.value,
+                    self.publish_temperature
+                )
 
     def publish_temperature(self):
         min_temp = self.get_parameter('min_temperature').value
@@ -55,7 +71,9 @@ class FakeSensorNode(Node):
         msg = Float32()
         msg.data = temperature
         self.publisher.publish(msg)
-        self.get_logger().info(f'Temperature: {temperature:.1f} °C')
+        self.get_logger().info(
+            f'Temperature: {temperature:.1f} °C'
+        )
 
 
 def main(args=None):

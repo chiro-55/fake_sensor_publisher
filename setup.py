@@ -1,5 +1,6 @@
-import os
 from glob import glob
+import os
+
 from setuptools import find_packages, setup
 
 package_name = 'fake_sensor_publisher'
@@ -28,8 +29,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-        'fake_sensor_node = fake_sensor_publisher.sensor_node:main',
-        'temperature_subscriber = fake_sensor_publisher.temperature_subscriber:main',
+            'fake_sensor_node = fake_sensor_publisher.sensor_node:main',
+            'temperature_subscriber = fake_sensor_publisher.temperature_subscriber:main',
         ],
     },
 )

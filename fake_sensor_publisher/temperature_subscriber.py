@@ -7,11 +7,18 @@ class TemperatureSubscriber(Node):
 
     def __init__(self):
         super().__init__('temperature_subscriber')
-        self.subscription = self.create_subscription(Float32, 'temperature', self.temperature_callback, 10)
+        self.subscription = self.create_subscription(
+            Float32,
+            'temperature',
+            self.temperature_callback,
+            10
+        )
 
     def temperature_callback(self, msg):
         temperature = msg.data
-        self.get_logger().info(f'Received temperature: {temperature:.1f} °C')
+        self.get_logger().info(
+            f'Received temperature: {temperature:.1f} °C'
+        )
 
 
 def main(args=None):
